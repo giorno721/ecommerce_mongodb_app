@@ -1,0 +1,18 @@
+<div class="shell">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Curated catalog</p>
+      <h1>Simple shopping that feels polished.</h1>
+      <p class="lede">Browse the catalog, save items to your cart, and complete a simulated checkout without authentication.</p>
+    </div>
+
+    <nav class="nav">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Products</a>
+      <a routerLink="/cart" routerLinkActive="active">Cart ({{ cartService.itemCount() }})</a>
+    </nav>
+  </header>
+
+  <main class="content">
+    <router-outlet />
+  </main>
+</div>

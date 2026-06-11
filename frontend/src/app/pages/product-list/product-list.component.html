@@ -1,0 +1,20 @@
+<section class="grid-section">
+  <div class="section-heading">
+    <h2>Products</h2>
+    <p>Every item shown below is seeded from MongoDB on first run.</p>
+  </div>
+
+  <div class="grid" *ngIf="products$ | async as products">
+    <article class="card" *ngFor="let product of products">
+      <img [src]="product.imageUrl" [alt]="product.name">
+      <div class="card-body">
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.description }}</p>
+        <div class="meta">
+          <strong>{{ product.price | currency:'USD' }}</strong>
+          <button type="button" (click)="addToCart(product)">Add to cart</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

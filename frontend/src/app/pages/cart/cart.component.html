@@ -1,0 +1,40 @@
+<section class="cart-shell">
+  <div class="section-heading">
+    <h2 class="cart-title">Cart</h2>
+    <p *ngIf="successMessage()">{{ successMessage() }}</p>
+  </div>
+
+  <div *ngIf="cart().length; else emptyState" class="cart-list">
+    <article class="cart-item" *ngFor="let item of cart()">
+      <img [src]="item.product.imageUrl" [alt]="item.product.name">
+      <div class="details">
+        <h3>{{ item.product.name }}</h3>
+        <p>{{ item.product.price | currency:'USD' }}</p>
+      </div>
+
+      <label>
+        Qty
+        <input type="number" min="1" [value]="item.quantity" (change)="updateQuantity(item.product.id, qty.value)" #qty>
+      </label>
+
+      <strong>{{ (item.product.price * item.quantity) | currency:'USD' }}</strong>
+
+      <button type="button" class="ghost" (click)="remove(item.product.id)">Remove</button>
+    </article>
+
+    <div class="summary">
+      <div>
+        <span>Total</span>
+        <strong>{{ total() | currency:'USD' }}</strong>
+      </div>
+      <button type="button" class="checkout" (click)="checkout()">Checkout</button>
+    </div>
+  </div>
+
+  <ng-template #emptyState>
+    <div class="empty">
+      <h3>Your cart is empty.</h3>
+      <p>Add a few products from the catalog to continue.</p>
+    </div>
+  </ng-template>
+</section>

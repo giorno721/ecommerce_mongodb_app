@@ -1,0 +1,29 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.log
+
+# Angular / Node
+node_modules/
+dist/
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment files
+.env
+.env.*
+backend/appsettings.Local.json
+frontend/.env
+
+# Docker / compose
+docker-data/
+mongodb_data/
+
+# VS Code / IDE
+.vscode/*.tmp
+.vs/
